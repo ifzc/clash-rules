@@ -1,11 +1,6 @@
 rule-providers:
   personal-direct:
-    type: http
+    type: file
     behavior: classical
     format: yaml
-    url: https://hourpines.com/clash-rules/personal-direct.yaml
     path: ./ruleset/personal-direct.yaml
-    interval: 3600
-    header:
-      Authorization:
-        - "Basic REPLACE_WITH_DEVICE_BASE64"
