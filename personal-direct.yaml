@@ -1,0 +1,8 @@
+payload:
+- DOMAIN-SUFFIX,shjinjia.com.cn
+- DOMAIN-SUFFIX,shjinjia.com
+- DOMAIN-SUFFIX,ziggie.cn
+- DOMAIN-SUFFIX,gencagroup.com
+- DOMAIN-SUFFIX,vinkclaw.com
+- DOMAIN-SUFFIX,vinkwork.com
+- IP-CIDR,10.10.220.0/24
