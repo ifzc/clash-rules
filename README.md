@@ -1,6 +1,6 @@
 # Clash 国内常用域名直连规则集
 
-适用于 Clash Verge Rev 和 Mihomo。常用国内网站、应用接口和内网地址优先直连，未命中的流量继续按原有规则处理。支持手动刷新和离线缓存。
+适用于 Clash Verge Rev 和 Mihomo，支持常用国内网站、应用服务及局域网地址直连。未命中的流量继续遵循原有分流策略。支持手动刷新和离线缓存。
 
 [查看规则清单](./personal-direct.yaml) · [获取规则集直链](https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml) · [查看配置模板](./merge.example.yaml)
 
@@ -17,8 +17,6 @@
 | AI 服务 | DeepSeek、豆包、Kimi、智谱、千问 |
 
 规则按域名后缀匹配，覆盖列出的域名及其子域名。未对全部 `.cn` 域名或公网 IP 设置直连。服务可能还会使用其他域名，请以规则清单为准。
-
-> 清单还包含特定组织的域名和常用私有地址、回环地址及 IPv6 链路本地地址。接入前请核对清单，确认这些地址适合在你的网络中直连。
 
 ## 在 Clash Verge Rev 中接入
 
