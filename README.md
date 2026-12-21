@@ -6,6 +6,16 @@
 
 [查看规则清单](./personal-direct.yaml) · [获取规则集直链](https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml) · [查看配置模板](./merge.example.yaml)
 
+## 接入前先看匹配效果
+
+把规则放在列表第一条时，它会优先于后面的自定义策略。若某个站点需要始终走代理，请把该例外规则放在本规则集之前。
+
+| 目标 | 本规则集的处理 |
+| --- | --- |
+| `www.baidu.com` | 命中 `DOMAIN-SUFFIX,baidu.com`，直连 |
+| `192.168.1.10` | 命中 `192.168.0.0/16`，直连 |
+| `example.org` | 未命中，继续匹配下一条规则 |
+
 ## 覆盖范围
 
 | 类别 | 代表服务 |
@@ -33,7 +43,31 @@
 
 4. 保存后打开「规则 → 规则集」，刷新 `personal-direct`，确认类型为 HTTP，并检查分流规则的第一条是否指向 DIRECT。
 
-直接使用 Mihomo 时，将模板中的提供器合并到配置中，并在 `rules` 列表首行加入 `- RULE-SET,personal-direct,DIRECT,no-resolve`。
+## 在 Mihomo 中接入
+
+将以下内容合并到现有配置。已有 `rule-providers` 或 `rules` 时，分别追加提供器、插入规则，保留原有条目和兜底策略。
+
+```yaml
+rule-providers:
+  personal-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 0
+    path: ./ruleset/personal-direct-github.yaml
+    url: https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml
+rules:
+  - RULE-SET,personal-direct,DIRECT,no-resolve
+  # 在这里保留原有规则
+```
+
+## 验证与排查
+
+重新加载配置，在规则模式下新建到 `www.baidu.com` 的连接，查看连接详情中的命中规则和出口。预期命中 `personal-direct` 并走 `DIRECT`。
+
+- 找不到规则集时，检查提供器名称与 `RULE-SET` 中的名称是否一致，再手动刷新。
+- 规则已加载但没有命中时，检查是否有更靠前的规则，以及客户端看到的是域名还是 IP。`no-resolve` 会阻止为匹配 IP 规则而额外触发 DNS 解析。
+- 需要停用时，先移除引用规则（包括全局脚本中插入规则的代码），再删除提供器并重新加载。
 
 ## 更新与回退
 
