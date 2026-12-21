@@ -1,34 +1,26 @@
-# Clash 分流规则同步
+# Clash 个人直连规则
 
-日常只编辑 GitHub 私库 main 的 [personal-direct.yaml](https://github.com/ifzc/clash-rules/blob/main/personal-direct.yaml)。每行一条规则，保留首行 `payload:`，后续行以 `- DOMAIN-SUFFIX,` 或 `- IP-CIDR,` 开头。不要放入节点、订阅或凭据。
+在 [personal-direct.yaml](https://github.com/ifzc/clash-rules/blob/main/personal-direct.yaml) 的 payload 中维护规则。每行一条 DOMAIN-SUFFIX 或 IP-CIDR，保留顺序，不要添加订阅、节点、凭据或日志。
 
-## 更新方式
+## 手动更新
 
-Windows 登录时及登录后每小时，计划任务 `Clash-Personal-Direct` 使用当前用户的 GitHub CLI 登录，通过 GitHub API 读取 main 分支的规则文件。脚本只读取该文件，不拉取远程脚本。下载失败、内容为空、格式错误或有重复项时保留上次的文件。通过校验后更新本地缓存和全局覆写中的 personal-direct 清单，并在规则变化时通过本机命名管道通知 Mihomo 重新加载。规则分发不需要 VPS。
+配置完成后，在 Clash Verge 的「规则」中打开规则集列表，找到 personal-direct，点击旁边的刷新按钮。检查更新时间和条数。每台设备分别刷新，保存到 GitHub 不会主动更新设备。
 
-Clash Verge 的全局扩展覆写配置使用 inline 类型。下载缓存保存在 `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\ruleset\personal-direct.yaml`。离线仍可用。第一条规则匹配个人直连清单，其余流量按当前订阅处理。只同步这份清单，其他配置和节点保持本地管理。编辑笔记不会触发同步。
+HTTP 提供器设置 interval 为 0，关闭周期拉取。没有缓存时首次加载会尝试下载。已有缓存时可以离线使用。无需 Windows 计划任务、LaunchAgent 或 VPS。
 
-## 立即更新与排查
+## 首次配置
 
-在 PowerShell 中执行第一行，等待几秒，再执行第二行。LastTaskResult 为 0 表示最近一次运行成功。失败时检查网络及 `gh auth status --hostname github.com`，确保当前用户可以读取私库。
-
-```powershell
-Start-ScheduledTask -TaskName Clash-Personal-Direct
-Get-ScheduledTaskInfo -TaskName Clash-Personal-Direct
-```
-
-## 新 Windows 设备
-
-1. 安装 Clash Verge、Python 3.10+ 和 GitHub CLI，执行 `python -m pip install PyYAML`，使用有私库读取权限的账号运行 gh auth login。认证仅保存在本机，勿把令牌写入配置。
-2. 从 [私库](https://github.com/ifzc/clash-rules) 下载 update.py 和 install.ps1 到同一目录，审阅后在该目录的 PowerShell 运行 `.\install.ps1`。安装位置为 `%LOCALAPPDATA%\ClashRules\update.py`。首次运行会先下载缓存，未配置提供器时请继续以下步骤。
-3. 将 merge.example.yaml 中的 personal-direct 合并到全局扩展覆写的 rule-providers 下，保留其他提供器。
-4. 在全局扩展脚本 main 返回配置前加入以下两行，已有同一规则时跳过。保存后手动运行一次计划任务，确认 personal-direct 为 Inline，规则集位于第一条。
+1. 每台设备在 GitHub 单独创建 Fine-grained personal access token。选择 Only select repositories，仅选择 ifzc/clash-rules，Contents 设为 Read-only。不要使用通用登录令牌。
+2. 备份当前全局扩展覆写。复制 merge.example.yaml 中的 personal-direct 到全局扩展覆写的 rule-providers 下，替换已有同名段并保留其他项。仅在设备本地替换 REPLACE_WITH_READ_ONLY_TOKEN，保留 Bearer 和空格。实际配置含有明文令牌，不要上传、分享或同步到笔记。
+3. 如果全局扩展脚本尚未引用该规则，在 main 返回配置之前加上以下两行。已有引用时跳过。
 
 ```js
 const directRule = "RULE-SET,personal-direct,DIRECT,no-resolve";
 config.rules = [directRule].concat((config.rules || []).filter(r => r !== directRule));
 ```
 
-## 回滚
+4. 保存后手动刷新 personal-direct，确认类型为 HTTP、规则内容已更新，且首条规则仍指向 DIRECT。刷新失败时先检查网络、令牌有效期及仓库权限。
 
-全设备回滚时，在仓库恢复上一版 personal-direct.yaml 并提交至 main。初版为 e9e19f0。仅暂停本机更新时，在任务计划程序禁用 Clash-Personal-Direct，保留本地规则文件即可。本机若需要恢复最初的七条内联规则，可从 Clash Verge 数据目录下 personal-direct-backup-20261222/Merge.yaml 复制 personal-direct 段替换全局覆写中的同名段。不要上传备份目录。
+## 回滚与撤销
+
+要回滚规则，在 GitHub 恢复指定版本的 personal-direct.yaml，再逐台手动刷新。要恢复离线模式，可把提供器替换为 type 为 inline、behavior 为 classical、payload 为最近一次可用清单的配置。设备丢失或停止使用时，到 GitHub 撤销该设备令牌。撤销不会清除本地缓存。
