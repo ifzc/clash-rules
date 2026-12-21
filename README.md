@@ -4,7 +4,7 @@
 
 [查看规则清单](./personal-direct.yaml) · [获取规则集直链](https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml) · [查看配置模板](./merge.example.yaml)
 
-> 清单还包含特定组织的域名和一个内网网段。接入前请核对清单，确认这些地址适合在你的网络中直连。
+> 清单还包含特定组织的域名和常用私有地址、回环地址及 IPv6 链路本地地址。接入前请核对清单，确认这些地址适合在你的网络中直连。
 
 ## 在 Clash Verge Rev 中接入
 
@@ -29,4 +29,4 @@
 
 ## 贡献规则
 
-欢迎通过 Issue 或 Pull Request 补充和修正规则。请说明对应服务及直连需求，在 [规则清单](./personal-direct.yaml) 的 `payload` 中每行填写一条 `DOMAIN-SUFFIX` 或 `IP-CIDR` 规则。请勿提交凭据、订阅链接、代理节点或其他敏感信息。
+欢迎通过 Issue 或 Pull Request 补充和修正规则。请说明对应服务及直连需求，在 [规则清单](./personal-direct.yaml) 的 `payload` 中每行填写一条 `DOMAIN-SUFFIX`、`IP-CIDR` 或 `IP-CIDR6` 规则。请勿提交凭据、订阅链接、代理节点或其他敏感信息。
