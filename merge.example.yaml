@@ -4,12 +4,5 @@ rule-providers:
     behavior: classical
     format: yaml
     interval: 0
-    path: ./ruleset/personal-direct.yaml
-    url: https://api.github.com/repos/ifzc/clash-rules/contents/personal-direct.yaml?ref=main
-    header:
-      Accept:
-        - application/vnd.github.raw+json
-      Authorization:
-        - "Bearer REPLACE_WITH_READ_ONLY_TOKEN"
-      User-Agent:
-        - Clash-Personal-Direct
+    path: ./ruleset/personal-direct-github.yaml
+    url: https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml
