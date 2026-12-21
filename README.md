@@ -1,5 +1,7 @@
 # Clash 国内常用域名直连规则集
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 适用于 Clash Verge Rev 和 Mihomo，支持常用国内网站、应用服务及局域网地址直连。未命中的流量继续遵循原有分流策略。支持手动刷新和离线缓存。
 
 [查看规则清单](./personal-direct.yaml) · [获取规则集直链](https://raw.githubusercontent.com/ifzc/clash-rules/main/personal-direct.yaml) · [查看配置模板](./merge.example.yaml)
@@ -42,3 +44,7 @@
 ## 贡献规则
 
 欢迎通过 Issue 或 Pull Request 补充和修正规则。请说明对应服务及直连需求，在 [规则清单](./personal-direct.yaml) 的 `payload` 中每行填写一条 `DOMAIN-SUFFIX`、`IP-CIDR` 或 `IP-CIDR6` 规则。请勿提交凭据、订阅链接、代理节点或其他敏感信息。
+
+## 开源许可
+
+本项目的规则集、配置模板和文档采用 [MIT 许可证](./LICENSE)。欢迎使用、修改和再分发，包括商业用途。分发副本或实质性部分时，请保留版权声明和许可声明。
